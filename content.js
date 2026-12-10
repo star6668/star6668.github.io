@@ -1,28 +1,25 @@
 /**
  * PERSONNALISEZ VOTRE SITE ICI.
  * - Remplacez les huit chemins `asset` par vos images PNG/WebP/SVG.
- * - Éditez name, role, city, email, links et les textes des chapitres.
+ * - Éditez name, role, email, links et les textes des chapitres.
  * - Changez les couleurs sans toucher à l'animation ni à la navigation.
  * Les textes des chapitres sont des EXEMPLES, pas une biographie réelle.
  */
 window.PORTFOLIO_CONFIG = {
   name: 'Céline Jin',
-  role: 'Portfolio personnel',
-  city: 'Paris',
-  words: ['moi', 'j’aime'],
+  role: 'Portfolio',
+  words: ['draw', 'Antonio'],
   overline: 'PORTFOLIO · DESIGN PERSONNEL & INFORMATIQUE',
   subtitle: 'M1 DIPAQ · C++ · HIGH-PERFORMANCE COMPUTING',
-  email: 'bonjour@exemple.fr',
-  linkedin: 'https://www.linkedin.com/',
+  email: 'celine.jin@universite-paris-saclay.fr',
   introduction: 'Un univers de projets, de curiosités et d’expérimentations. Cliquez sur un objet pour découvrir un chapitre.',
   about: [
-    'Ce portfolio est une collection de petites histoires : projets, découvertes et choses qui m’inspirent. Chaque objet représente une facette de mon parcours.',
-    'Remplacez ce texte par votre présentation, puis racontez vos huit chapitres dans le fichier content.js.'
+    'Ce portfolio est une collection de petites histoires : projets, découvertes et choses qui m’inspirent. Chaque objet représente une facette de mon parcours.'
   ]
 };
 window.PORTFOLIO_CHAPTERS = [
   {
-    id: 1, label: 'Studio', asset: 'assets/img1.png', readingBackground: '#c4acae', paper: '#f1dadb', accent: '#a82b46', ink: '#612332',
+    id: 1, label: 'Projet 1', asset: 'assets/img1.png', readingBackground: '#c4acae', paper: '#f1dadb', accent: '#a82b46', ink: '#612332',
     period: 'CHAPITRE 01', title: 'Mon studio, mes règles',
     premise: 'Une idée, beaucoup de possibilités.', reality: 'Apprendre à donner une forme à ses idées.',
     teaser: 'Un chapitre sur ce que je crée et les intentions qui guident mes projets.',
@@ -33,7 +30,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 2, label: 'Produit', asset: 'assets/img2.png', readingBackground: '#8faab8', paper: '#dfe5f5', accent: '#425cc3', ink: '#2b3971',
+    id: 2, label: 'Projet 2', asset: 'assets/img2.png', readingBackground: '#8faab8', paper: '#dfe5f5', accent: '#425cc3', ink: '#2b3971',
     period: 'CHAPITRE 02', title: 'Fabriquer des expériences',
     premise: 'Imaginer un produit agréable à utiliser.', reality: 'Apprendre à résoudre les détails invisibles.',
     teaser: 'Les systèmes, les idées et les interactions qui font la différence.',
@@ -44,7 +41,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 3, label: 'Recherche', asset: 'assets/img3.png', readingBackground: '#cfc0aa', paper: '#f2d8db', accent: '#ab3350', ink: '#67283a',
+    id: 3, label: 'Projet 3', asset: 'assets/img3.png', readingBackground: '#cfc0aa', paper: '#f2d8db', accent: '#ab3350', ink: '#67283a',
     period: 'CHAPITRE 03', title: 'Explorer, questionner',
     premise: 'Trouver les bonnes questions.', reality: 'Découvrir que les réponses changent le projet.',
     teaser: 'Une petite histoire sur la curiosité et la recherche.',
@@ -55,7 +52,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 4, label: 'Marque', asset: 'assets/img4.png', readingBackground: '#96b0a7', paper: '#d9ece7', accent: '#188c91', ink: '#175a5c',
+    id: 4, label: 'Projet 4', asset: 'assets/img4.png', readingBackground: '#96b0a7', paper: '#d9ece7', accent: '#188c91', ink: '#175a5c',
     period: 'CHAPITRE 04', title: 'Identités & systèmes',
     premise: 'Créer une identité reconnaissable.', reality: 'Faire vivre cette identité dans chaque détail.',
     teaser: 'Des formes, des codes et des idées qui construisent un univers.',
@@ -66,7 +63,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 5, label: 'Enseignement', asset: 'assets/img5.png', readingBackground: '#bd908a', paper: '#faedcb', accent: '#b07c23', ink: '#735322',
+    id: 5, label: 'Projet 5', asset: 'assets/img5.png', readingBackground: '#bd908a', paper: '#faedcb', accent: '#b07c23', ink: '#735322',
     period: 'CHAPITRE 05', title: 'Partager ce que j’apprends',
     premise: 'Apprendre seule.', reality: 'Progresser encore plus en expliquant aux autres.',
     teaser: 'Les rencontres et les idées que l’on transmet.',
@@ -77,7 +74,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 6, label: 'Projet personnel', asset: 'assets/img6.png', readingBackground: '#bdc6a9', paper: '#e0e5f5', accent: '#627bc8', ink: '#34446d',
+    id: 6, label: 'Projet 6', asset: 'assets/img6.png', readingBackground: '#bdc6a9', paper: '#e0e5f5', accent: '#627bc8', ink: '#34446d',
     period: 'CHAPITRE 06', title: 'Un projet fait main',
     premise: 'Créer quelque chose juste pour le plaisir.', reality: 'Découvrir de nouveaux outils en expérimentant.',
     teaser: 'Une place pour les curiosités, les essais et les side projects.',
@@ -88,7 +85,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 7, label: 'Débuts', asset: 'assets/img7.png', readingBackground: '#b3ad93', paper: '#f5dfdf', accent: '#ba5770', ink: '#74364a',
+    id: 7, label: 'Projet 7', asset: 'assets/img7.png', readingBackground: '#b3ad93', paper: '#f5dfdf', accent: '#ba5770', ink: '#74364a',
     period: 'CHAPITRE 07', title: 'Là où tout a commencé',
     premise: 'Un premier pas un peu hésitant.', reality: 'De premières expériences qui donnent confiance.',
     teaser: 'Les petits commencements derrière une grande curiosité.',
@@ -99,7 +96,7 @@ window.PORTFOLIO_CHAPTERS = [
     ]
   },
   {
-    id: 8, label: 'Ailleurs', asset: 'assets/img8.png', readingBackground: '#cbc7bd', paper: '#e0e9df', accent: '#5b7b9b', ink: '#324a61',
+    id: 8, label: 'Projet 8', asset: 'assets/img8.png', readingBackground: '#cbc7bd', paper: '#e0e9df', accent: '#5b7b9b', ink: '#324a61',
     period: 'CHAPITRE 08', title: 'Et maintenant ?',
     premise: 'Continuer à apprendre.', reality: 'Ouvrir de nouvelles portes.',
     teaser: 'Une dernière histoire tournée vers la suite.',

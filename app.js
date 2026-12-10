@@ -63,12 +63,10 @@
   document.title = CONFIG.words.join(' · ') + ' — portfolio';
   document.querySelectorAll('[data-person-name]').forEach(el => el.textContent = CONFIG.name.toUpperCase());
   document.querySelectorAll('[data-person-role]').forEach(el => el.textContent = CONFIG.role.toUpperCase());
-  document.querySelectorAll('[data-person-city]').forEach(el => el.textContent = CONFIG.city.toUpperCase());
   $('firstWord').textContent = CONFIG.words[0];
-  $('lastWord').textContent = CONFIG.words[1].replace(/\.$/, '') + '.';
+  $('lastWord').textContent = CONFIG.words[1];
   document.querySelector('.title-pair').setAttribute('aria-label', CONFIG.words[0] + ' ' + $('lastWord').textContent);
   $('emailLink').href = 'mailto:' + CONFIG.email;
-  $('linkedInLink').href = CONFIG.linkedin;
   $('aboutText').replaceChildren(...CONFIG.about.map(paragraph => {
     const p = document.createElement('p');
     p.textContent = paragraph;
@@ -125,7 +123,7 @@
     button.addEventListener('pointerleave', () => {
       $('aboutFromHeader').classList.remove('is-charm-hover');
       $('chapterNameHover').textContent = '';
-      $('footnoteHelper').textContent = 'Choisissez un objet pour ouvrir son histoire.';
+      $('footnoteHelper').textContent = '';
     });
     button.addEventListener('focus', () => {
       $('chapterNameHover').textContent = chapter.label;
@@ -133,7 +131,7 @@
     });
     button.addEventListener('blur', () => {
       $('chapterNameHover').textContent = '';
-      $('footnoteHelper').textContent = 'Choisissez un objet pour ouvrir son histoire.';
+      $('footnoteHelper').textContent = '';
     });
     charms.append(slot);
     buttons.push(button);
@@ -528,7 +526,6 @@
   }
   function closeAbout() {if(aboutDialog.open)aboutDialog.close();}
   $('aboutFromHeader').addEventListener('click',showAbout);
-  $('aboutFromFooter').addEventListener('click',showAbout);
   aboutDialog.addEventListener('click', event => {
     if (isAboutBackground(event.target)) closeAbout();
   });
