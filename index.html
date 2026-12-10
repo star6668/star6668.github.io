@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2d35">
+  <meta name="description" content="Huit objets, huit chapitres — un portfolio personnel interactif.">
+  <title>moi · j’aime — portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="home" id="home" tabindex="-1">
+    <span class="close-cursor" id="closeCursor" aria-hidden="true"></span>
+    <div class="sea-backdrop" aria-hidden="true">
+      <img class="sea-waves" src="assets/iceland-animated.gif" alt="" draggable="false">
+    </div>
+    <header class="masthead" aria-label="Identité">
+      <button class="identity-button" id="aboutFromHeader" type="button" aria-label="À propos du portfolio">
+        <span class="identity-primary" data-person-name>CÉLINE JIN</span>
+        <span class="identity-secondary"><span class="about-word">À PROPOS</span><span class="chapter-name-hover" id="chapterNameHover" aria-hidden="true"></span></span>
+      </button>
+      <div class="masthead-right">
+        <span data-person-role>PORTFOLIO PERSONNEL</span>
+        <span class="muted" data-person-city>PARIS</span>
+      </div>
+    </header>
+
+    <div class="collection-viewport" id="collectionViewport" tabindex="-1" aria-label="Collection de huit chapitres">
+      <div class="collection is-booting" id="collection">
+        <div class="collection-heading hero-content">
+          <h1 class="title-pair" aria-label="moi j’aime.">
+            <span class="word word-left" id="firstWord" aria-hidden="true">moi</span>
+            <span class="word word-right" id="lastWord" aria-hidden="true">j’aime.</span>
+          </h1>
+        </div>
+        <ol class="charms" id="charms" aria-label="Huit objets, huit chapitres"></ol>
+      </div>
+    </div>
+
+    <footer class="footnote" id="footnote">
+      <span class="footnote-helper" id="footnoteHelper">Choisissez un objet pour ouvrir son histoire.</span>
+    </footer>
+    <nav class="home-socials" aria-label="Informations et liens">
+      <button id="aboutFromFooter" type="button">À PROPOS</button>
+      <a id="emailLink" href="mailto:bonjour@exemple.fr">EMAIL</a>
+      <a id="linkedInLink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+    </nav>
+    <div class="scroll-hint" aria-hidden="true">← GLISSER POUR EXPLORER →</div>
+  </main>
+
+  <dialog id="chapterDialog" class="chapter-dialog" aria-labelledby="storyTitle" aria-modal="false">
+    <div class="reader-layout" id="readerLayout">
+      <section class="chapter-stage" id="clickToClose" aria-label="Cliquer ici pour revenir à l'accueil">
+        <button class="back-home" id="backHome" type="button">↖ <span>RETOUR À L’ACCUEIL</span></button>
+        <div class="stage-center">
+          <div class="stage-artwork" id="stageArtwork"><img id="stageImage" alt="" draggable="false"></div>
+          <div class="stage-caption" id="stageCaption"></div>
+        </div>
+        <div class="stage-navigation">
+          <button class="neighbor-button" id="prevChapter" type="button" aria-label="Chapitre précédent">← <span>PRÉCÉDENT</span></button>
+          <span class="stage-counter" id="stageCounter">01 / 08</span>
+          <button class="neighbor-button" id="nextChapter" type="button" aria-label="Chapitre suivant"><span>SUIVANT</span> →</button>
+        </div>
+      </section>
+
+      <section class="story-sheet" id="storySheet" aria-label="Lire le chapitre">
+        <div class="sheet-topline">
+          <span class="sheet-overline" id="sheetOverline">01 — STUDIO</span>
+          <button id="sheetClose" class="sheet-close" type="button" aria-label="Fermer le chapitre">FERMER <span aria-hidden="true">×</span></button>
+        </div>
+        <div class="story-scroller" id="storyScroller" tabindex="0">
+          <div class="story-content" id="storyContent"></div>
+        </div>
+        <div class="sheet-progress"><span id="readingProgress"></span></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle" aria-modal="true">
+    <span class="close-cursor" id="aboutCloseCursor" aria-hidden="true"></span>
+    <div class="about-scrim" aria-hidden="true"></div>
+    <section class="about-paper">
+      <span class="eyebrow">QUELQUES MOTS</span>
+      <h2 id="aboutTitle" tabindex="-1">Bonjour, c’est <em>moi.</em></h2>
+      <div id="aboutText"></div>
+      <p class="about-tip">Chaque petit objet est une porte vers un chapitre de mon histoire.</p>
+    </section>
+  </dialog>
+
+  <div class="live-announcement" id="liveAnnouncement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>.collection.is-booting{opacity:1;visibility:visible}.home .charms:empty:after{content:'Activez JavaScript pour découvrir les huit chapitres.'}</style></noscript>
+</body>
+</html>
