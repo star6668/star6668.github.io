@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#1c2d35">
   <meta name="description" content="Huit objets, huit chapitres — un portfolio interactif.">
   <title>draw · Antonio — portfolio</title>
+  <link rel="icon" type="image/png" href="assets/img2.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -43,7 +44,6 @@
 
     <footer class="footnote" id="footnote">
       <span class="footnote-helper" id="footnoteHelper"></span>
-      <p class="footnote-quote" lang="en">Draw, Antonio, draw, Antonio, draw and don't waste time.</p>
     </footer>
     <nav class="home-socials" aria-label="Informations et liens">
       <a id="emailLink" href="mailto:celine.jin@universite-paris-saclay.fr">EMAIL</a>
@@ -71,6 +71,7 @@
           <span class="sheet-overline" id="sheetOverline" hidden>01 — PROJET 1</span>
           <button id="sheetClose" class="sheet-close" type="button" aria-label="Fermer le chapitre">FERMER <span aria-hidden="true">×</span></button>
         </div>
+        <p class="story-placeholder" lang="en">Coming soon.</p>
         <div class="story-scroller" id="storyScroller" tabindex="0" hidden>
           <div class="story-content" id="storyContent"></div>
         </div>
@@ -83,14 +84,12 @@
     <span class="close-cursor" id="aboutCloseCursor" aria-hidden="true"></span>
     <div class="about-scrim" aria-hidden="true"></div>
     <section class="about-paper">
-      <span class="eyebrow">QUELQUES MOTS</span>
       <h2 id="aboutTitle" tabindex="-1">Bonjour, c’est <em>Céline.</em></h2>
       <div id="aboutText"></div>
-      <p class="about-tip">Chaque petit objet est une porte vers un chapitre de mon histoire.</p>
     </section>
   </dialog>
 
   <div class="live-announcement" id="liveAnnouncement" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><style>.collection.is-booting{opacity:1;visibility:visible}.home .charms:empty:after{content:'Activez JavaScript pour découvrir les huit chapitres.'}.home:not(.intro-complete) .footnote-quote{opacity:1;visibility:inherit}</style></noscript>
+  <noscript><style>.collection.is-booting{opacity:1;visibility:visible}.home .charms:empty:after{content:'Activez JavaScript pour découvrir les huit chapitres.'}</style></noscript>
 </body>
 </html>

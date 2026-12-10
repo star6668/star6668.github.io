@@ -1,10 +1,3 @@
-/**
- * PERSONNALISEZ VOTRE SITE ICI.
- * - Remplacez les huit chemins `asset` par vos images PNG/WebP/SVG.
- * - Éditez name, role, email, links et les textes des chapitres.
- * - Changez les couleurs sans toucher à l'animation ni à la navigation.
- * Les textes des chapitres sont des EXEMPLES, pas une biographie réelle.
- */
 window.PORTFOLIO_CONFIG = {
   name: 'Céline Jin',
   role: 'Portfolio',

@@ -1,8 +1,3 @@
-/* ──────────────────────────────────────────────────────────────
-   PORTFOLIO — EDITABLE DESIGN TOKENS
-   Independent implementation of an editorial, collectible portfolio.
-   No third-party site fonts, code, artwork, or proprietary libraries.
-   ────────────────────────────────────────────────────────────── */
 :root {
   --paper: #eaece5;
   --ink: #40400c;
@@ -24,7 +19,6 @@ a { color:inherit; }
 button:focus:not(:focus-visible) { outline:none; }
 ::selection { background:#a7b9ef; color:#242622; }
 
-/* HOMEPAGE — composition inspired by the reference's editorial architecture. */
 .home { position:relative; min-height:100svh; height:100svh; overflow:hidden; background:var(--paper); }
 .masthead { position:absolute; z-index:9; left:var(--left-gutter); right:var(--left-gutter); top:clamp(27px,3.2vw,52px); display:flex; justify-content:space-between; gap:24px; align-items:flex-start; font-size:12px; font-weight:500; letter-spacing:.055em; line-height:1.65; }
 .identity-button { display:grid; gap:1px; padding:0; border:0; background:transparent; text-align:left; cursor:pointer; font:inherit; letter-spacing:inherit; }
@@ -52,9 +46,6 @@ button:focus:not(:focus-visible) { outline:none; }
 .charm-slot .charm-label { display:none; }
 
 .footnote { position:absolute; z-index:9; bottom:clamp(29px,3.2vw,54px); left:var(--left-gutter); width:min(405px,44vw); font-size:clamp(12px,0.8rem,15px); line-height:1.58; letter-spacing:-.012em; }
-.footnote p { margin:0; }
-.footnote-quote { font-style:italic; transition:opacity .45s ease; }
-.home:not(.intro-complete) .footnote-quote { opacity:0; visibility:hidden; }
 .footnote-helper { display:block; margin-bottom:10px; color:var(--muted); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
 .footnote-helper:empty { display:none; }
 .home-socials { position:absolute; z-index:9; bottom:clamp(29px,3.2vw,54px); right:var(--left-gutter);display:flex;gap:clamp(18px,2vw,30px);align-items:center;font-size:11px;letter-spacing:.035em;font-weight:600; }
@@ -62,7 +53,6 @@ button:focus:not(:focus-visible) { outline:none; }
 .home-socials a:hover{opacity:.47;}
 .scroll-hint { display:none; }
 
-/* Chapter world: left art stage + right paper sheet, as in the reference. */
 dialog { color:inherit; }
 .chapter-dialog { padding:0;border:0;inset:0;position:fixed;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:var(--stage-paper,#e6e1d8);color:var(--stage-ink,#3c412e); }
 .chapter-dialog[open] { display:block; }
@@ -89,6 +79,7 @@ dialog { color:inherit; }
 .sheet-overline { font-size:11px;font-weight:600;letter-spacing:.12em;white-space:nowrap; }
 .sheet-close { margin-inline-start:auto;border:0;background:transparent;padding:4px 0;cursor:pointer;display:flex;align-items:center;gap:13px;letter-spacing:.08em;font-size:11px;white-space:nowrap; }
 .sheet-close span { font-size:21px;font-weight:400;line-height:14px; }
+.story-placeholder { flex:1;display:grid;place-items:center;margin:0;padding:16px;text-align:center;font:clamp(28px,5vw,56px)/1.1 var(--serif); }
 .story-scroller { flex:1;min-height:0;overflow-y:auto;scrollbar-color:#cbcbbf transparent;overscroll-behavior:contain;scroll-behavior:smooth; }
 .story-content { padding:clamp(25px,3vw,48px) clamp(30px,6vw,108px) clamp(70px,8vw,130px) clamp(35px,6vw,110px);max-width:970px;margin:auto; }
 .story-intro-eyebrow { font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--stage-accent); }
@@ -130,7 +121,6 @@ dialog { color:inherit; }
 .sheet-progress {position:absolute;bottom:0;left:0;right:0;height:2px;background:#e6e7e0;z-index:5;}
 .sheet-progress span {display:block;height:100%;background:var(--stage-accent);width:0;transition:width .1s linear;}
 
-/* About: another paper sheet dismissible by clicking the outside region. */
 .about-dialog {position:fixed;inset:0;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;background:transparent;overflow:hidden;}
 .about-dialog[open] {display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,42vw,760px);}
 .about-dialog::backdrop {background:transparent;}
@@ -153,7 +143,7 @@ dialog { color:inherit; }
   scale:1.24;
   filter:blur(4px);
 }
-.about-paper {position:relative;min-width:0;background:#f7f8fa;color:#000;padding:clamp(80px,11vh,130px) clamp(35px,6.5vw,118px);overflow-y:auto;border-radius:18px 0 0 18px;}
+.about-paper {position:relative;min-width:0;background:#f7f8fa;color:#000;padding:clamp(40px,6vh,70px) clamp(35px,6.5vw,118px) clamp(80px,11vh,130px);overflow-y:auto;border-radius:18px 0 0 18px;}
 @media(min-width:721px) {
   .about-paper {
     margin:20px 20px 20px 0;
@@ -170,14 +160,11 @@ dialog { color:inherit; }
 @media(prefers-reduced-motion:reduce) {
   .about-dialog[open] .about-paper { animation:none; }
 }
-.about-paper .eyebrow {font-size:11px;letter-spacing:.18em;font-weight:600;}
-.about-paper h2 {font-size:clamp(58px,4.8rem,110px);letter-spacing:-.083em;font-weight:500;line-height:.98;margin:30px 0 55px;}
+.about-paper h2 {font-size:clamp(58px,4.8rem,110px);letter-spacing:-.083em;font-weight:500;line-height:.98;margin:0 0 55px;}
 .about-paper h2 em {font:italic 1em var(--serif);letter-spacing:-.02em;}
 .about-paper p {font-size:clamp(17px,1.12rem,23px);line-height:1.7;max-width:650px;margin:0 0 30px;}
-.about-paper .about-tip {font-family:var(--serif);font-style:italic;margin-top:55px;}
 .live-announcement {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
 
-/* Horizontal collection on mobile and vertical reading sheet. */
 @media(max-width:1050px) and (min-width:721px) {
   .word{font-size:clamp(43px,4.8rem,66px)}
   .charm-slot{width:6.3rem;height:8.1rem}
@@ -221,7 +208,7 @@ dialog { color:inherit; }
   .story-illustration{min-height:230px;}
   .about-dialog[open]{display:flex;flex-direction:column;}
   .about-scrim{height:27svh;flex:none;}
-  .about-paper{height:73svh;flex:1;min-height:0;border-radius:18px 18px 0 0;padding:70px 28px 60px;}
+  .about-paper{height:73svh;flex:1;min-height:0;border-radius:18px 18px 0 0;padding:32px 28px 60px;}
   .about-paper h2{font-size:63px;margin-bottom:37px;}
   .about-paper p{font-size:17px;}
 }
@@ -236,7 +223,6 @@ dialog { color:inherit; }
 }
 
 
-/* Home background */
 .home {
   --about-camera-duration:.85s;
   --about-camera-ease:cubic-bezier(.4,0,.2,1);
@@ -328,7 +314,6 @@ dialog { color:inherit; }
 .home .footnote-helper, .home .scroll-hint { color:rgba(249,245,233,.78); }
 .home .footnote, .home .masthead, .home .home-socials { text-shadow:0 1px 11px rgba(5,13,20,.48); }
 .home .chapter-name-hover { color:#f7f0e5; }
-/* The reading sheet overlays the original, fully visible home collection. */
 .chapter-dialog { position:fixed; z-index:30; background:transparent; pointer-events:none; }
 .chapter-dialog::backdrop { background:transparent; }
 .reader-layout { display:block; pointer-events:none; }
@@ -343,14 +328,12 @@ dialog { color:inherit; }
   .story-content { padding:26px 24px 64px; }
 }
 
-/* Keep the selected stone above its neighbors. */
 .charm-button:is(:hover, :focus-visible) .charm-image {
   filter:drop-shadow(1px 0 0 #f7f0e5) drop-shadow(-1px 0 0 #f7f0e5)
          drop-shadow(0 1px 0 #f7f0e5) drop-shadow(0 -1px 0 #f7f0e5);
 }
 .charm-button.is-active { z-index:2; }
 
-/* Move the camera across the constellation beside the reading sheet. */
 .collection {
   transform-origin:center;
   transition:transform .8s var(--ease-out);
@@ -371,7 +354,6 @@ dialog { color:inherit; }
   .story-sheet { top:47svh; width:calc(100% - 20px); }
 }
 
-/* Keep the chapter view focused on the stones and central title. */
 .home .masthead, .home .footnote, .home .home-socials, .home .scroll-hint {
   transition:opacity .25s ease,visibility .25s;
 }
@@ -384,19 +366,16 @@ dialog { color:inherit; }
   pointer-events:none;
 }
 
-/* The intro words settle above and below the horizontal stone collection. */
 @media(max-width:720px) {
   .collection { align-items:flex-start; gap:22px; }
   .collection .word { width:calc(100vw - 52px); text-align:center; }
 }
 
-/* Instrument Serif for the two central words. */
 .collection .word {
   font-family:var(--serif);
   font-weight:400;
 }
 
-/* Independent floating motion preserves the pointer spring and selected scale. */
 .charm-float {
   display:block; width:100%; height:100%;
   animation:stone-float var(--float-duration,6s) ease-in-out infinite;
@@ -410,7 +389,6 @@ dialog { color:inherit; }
   .charm-float { animation:none; }
 }
 
-/* Browser zoom grows the content; smaller viewports can scroll to reach it. */
 .home { min-height:44rem; }
 .collection-viewport {
   overflow-x:auto;
@@ -424,7 +402,6 @@ dialog { color:inherit; }
   .story-sheet { top:12px; bottom:12px; }
 }
 
-/* Larger Instrument Serif title. */
 .collection .word { font-size:7rem; }
 .collection-heading { display:flex; flex-direction:column; align-items:center; gap:.8rem; }
 @media(max-width:720px) {
@@ -432,7 +409,6 @@ dialog { color:inherit; }
   .collection-heading { width:calc(100vw - 52px); }
 }
 
-/* Eight stones arranged as a loose constellation. */
 .home { min-height:54rem; }
 .charms {
   position:relative; display:block; width:min(60rem,calc(100vw - 4rem));
@@ -456,7 +432,6 @@ dialog { color:inherit; }
   }
 }
 
-/* Reference composition: paired title surrounded by the gemstone constellation. */
 .home { min-height:44rem; }
 .collection {
   position:relative; width:min(76rem,calc(100vw - 4rem));
@@ -480,14 +455,12 @@ dialog { color:inherit; }
   .charms { width:100%; height:100%; }
 }
 
-/* Individual dimensions and center coordinates supplied for each stone. */
 .charms .charm-slot {
   width:var(--stone-size); height:var(--stone-size);
   left:calc(var(--stone-x) - var(--stone-size) / 2);
   top:calc(var(--stone-y) - var(--stone-size) / 2);
 }
 
-/* Portfolio title and supporting copy, matching the supplied reference. */
 .collection .word {
   font-size:clamp(4rem,12.8vw,12.375rem);
   letter-spacing:-.055em;
@@ -499,7 +472,6 @@ dialog { color:inherit; }
   .title-pair { gap:.65rem; }
 }
 
-/* Keep a clear central area for the larger title and supporting text. */
 .home { min-height:52rem; }
 .collection { height:40rem; }
 @media(max-width:720px) {
@@ -515,7 +487,6 @@ dialog { color:inherit; }
   .charm-slot:nth-child(8) { --stone-layout-y:78%; }
 }
 
-/* Desktop spacing measured from the supplied 1302 × 742 reference. */
 @media(min-width:721px) {
   .home { min-height:46rem; }
   .collection-viewport { padding:0; }
@@ -525,7 +496,6 @@ dialog { color:inherit; }
   }
 }
 
-/* Original central typography and spacing supplied for the portfolio. */
 .collection {
   display:flex;
   flex-direction:column;
