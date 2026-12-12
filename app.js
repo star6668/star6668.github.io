@@ -50,12 +50,25 @@
     }
   }
 
-  document.title = CONFIG.words.join(' · ') + ' — portfolio';
+  document.title = CONFIG.words.join('');
   document.querySelectorAll('[data-person-name]').forEach(el => el.textContent = CONFIG.name.toUpperCase());
-  document.querySelectorAll('[data-person-role]').forEach(el => el.textContent = CONFIG.role.toUpperCase());
+  const themeToggle = $('themeToggle');
+  const root = document.documentElement;
+  function applyTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-checked', String(dark));
+    themeToggle.title = dark ? 'Passer en mode jour' : 'Passer en mode nuit';
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue('--paper').trim();
+  }
+  applyTheme(root.dataset.theme === 'dark');
+  themeToggle.addEventListener('click', () => {
+    applyTheme(root.dataset.theme !== 'dark');
+    try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+  });
   $('firstWord').textContent = CONFIG.words[0];
   $('lastWord').textContent = CONFIG.words[1];
-  document.querySelector('.title-pair').setAttribute('aria-label', CONFIG.words[0] + ' ' + $('lastWord').textContent);
+  document.querySelector('.title-pair').setAttribute('aria-label', document.title);
   $('emailLink').href = 'mailto:' + CONFIG.email;
   $('aboutText').replaceChildren(...CONFIG.about.map(paragraph => {
     const p = document.createElement('p');
@@ -73,7 +86,7 @@
       [65, 20, 119, 185, 12.7],
       [88, 34, 115, 168, 11.5],
       [83, 71, 124, 183, 12.7],
-      [63, 83, 117, 164, 11.2],
+      [61, 80, 134.55, 188.6, 12.88],
       [33, 79, 122, 185, 12.6],
       [11, 62, 116, 164, 11.3]
     ];
@@ -289,8 +302,6 @@
     current=index;
     markActiveChapter(index);
     centerBackgroundOnChapter(index);
-    const background = chapter.readingBackground || chapter.ink;
-    home.style.setProperty('--chapter-background', background);
     chapterDialog.style.setProperty('--stage-paper',chapter.paper);
     chapterDialog.style.setProperty('--stage-accent',chapter.accent);
     chapterDialog.style.setProperty('--stage-ink',chapter.ink);

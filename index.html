@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1c2d35">
+  <meta name="theme-color" content="#fafafa">
   <meta name="description" content="Huit objets, huit chapitres — un portfolio interactif.">
-  <title>draw · Antonio — portfolio</title>
+  <title>portfolio</title>
   <link rel="icon" type="image/png" href="assets/img2.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="content.js"></script>
   <script defer src="app.js"></script>
@@ -17,25 +24,30 @@
 <body>
   <main class="home" id="home" tabindex="-1">
     <span class="close-cursor" id="closeCursor" aria-hidden="true"></span>
-    <div class="sea-backdrop" aria-hidden="true">
-      <img class="sea-waves" src="assets/iceland-animated.gif" alt="" draggable="false">
-    </div>
     <header class="masthead" aria-label="Identité">
       <button class="identity-button" id="aboutFromHeader" type="button" aria-label="À propos du portfolio">
         <span class="identity-primary" data-person-name>CÉLINE JIN</span>
         <span class="identity-secondary"><span class="about-word">À PROPOS</span><span class="chapter-name-hover" id="chapterNameHover" aria-hidden="true"></span></span>
       </button>
-      <div class="masthead-right">
-        <span data-person-role>PORTFOLIO</span>
-      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-label="Mode nuit" aria-checked="false">
+        <span class="theme-track" aria-hidden="true">
+          <svg class="theme-moon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M17.5 10.997C16.5 11.497 15.375 11.75 14.25 11.75C10.246 11.75 7 8.504 7 4.5C7 3.375 7.253 2.25 7.753 1.25C4.033 2.314 1.5 5.777 1.5 9.75C1.5 14.582 5.418 18.5 10.25 18.5C14.223 18.5 17.686 15.967 18.75 12.247C18.387 12.546 17.966 12.791 17.5 10.997Z"/>
+          </svg>
+          <svg class="theme-sun" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="4"/>
+            <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
     </header>
 
     <div class="collection-viewport" id="collectionViewport" tabindex="-1" aria-label="Collection de huit chapitres">
       <div class="collection is-booting" id="collection">
         <div class="collection-heading hero-content">
-          <h1 class="title-pair" aria-label="draw Antonio">
-            <span class="word word-left" id="firstWord" aria-hidden="true">draw</span>
-            <span class="word word-right" id="lastWord" aria-hidden="true">Antonio</span>
+          <h1 class="title-pair" aria-label="portfolio">
+            <span class="word word-left" id="firstWord" aria-hidden="true">port</span>
+            <span class="word word-right" id="lastWord" aria-hidden="true">folio</span>
           </h1>
         </div>
         <ol class="charms" id="charms" aria-label="Huit objets, huit chapitres"></ol>

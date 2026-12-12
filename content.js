@@ -1,7 +1,7 @@
 window.PORTFOLIO_CONFIG = {
   name: 'Céline Jin',
   role: 'Portfolio',
-  words: ['draw', 'Antonio'],
+  words: ['port', 'folio'],
   overline: 'PORTFOLIO · DESIGN PERSONNEL & INFORMATIQUE',
   subtitle: 'M1 DIPAQ · C++ · HIGH-PERFORMANCE COMPUTING',
   email: 'celine.jin@universite-paris-saclay.fr',
