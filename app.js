@@ -11,7 +11,7 @@
   const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 721px)');
+  const desktop = matchMedia('(min-width: 900px)');
   const home = $('home');
   const collection = $('collection');
   const viewport = $('collectionViewport');
@@ -57,7 +57,7 @@
   function applyTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     themeToggle.setAttribute('aria-checked', String(dark));
-    themeToggle.title = dark ? 'Passer en mode jour' : 'Passer en mode nuit';
+    themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     document.querySelector('meta[name="theme-color"]').content =
       getComputedStyle(root).getPropertyValue('--paper').trim();
   }
@@ -103,7 +103,7 @@
     slot.style.setProperty('--float-delay', `${index * -.7}s`);
     slot.style.setProperty('--float-duration', `${5.6 + (index % 3) * .5}s`);
     slot.innerHTML = `
-      <button class="charm-button" type="button" aria-label="Ouvrir le chapitre ${nr(index+1)} : ${escapeHTML(chapter.label)}" aria-haspopup="dialog">
+      <button class="charm-button" type="button" aria-label="Open chapter ${nr(index+1)} — ${escapeHTML(chapter.label)}" aria-haspopup="dialog">
         <span class="charm-float"><span class="charm-motion"><img class="charm-image" src="${escapeHTML(chapter.asset)}" alt="" draggable="false" decoding="async"></span></span>
         <span class="charm-label">${escapeHTML(chapter.label)}</span>
       </button>`;
@@ -118,17 +118,15 @@
     button.addEventListener('pointerenter', event => {
       if (event.pointerType === 'touch') return;
       $('chapterNameHover').textContent = chapter.label;
-      $('aboutFromHeader').classList.add('is-charm-hover');
-      $('footnoteHelper').textContent = `OUVRIR ${nr(index+1)} — ${chapter.label.toUpperCase()}`;
+      $('footnoteHelper').textContent = `OPEN ${nr(index+1)} — ${chapter.label.toUpperCase()}`;
     });
     button.addEventListener('pointerleave', () => {
-      $('aboutFromHeader').classList.remove('is-charm-hover');
       $('chapterNameHover').textContent = '';
       $('footnoteHelper').textContent = '';
     });
     button.addEventListener('focus', () => {
       $('chapterNameHover').textContent = chapter.label;
-      $('footnoteHelper').textContent = `OUVRIR ${nr(index+1)} — ${chapter.label.toUpperCase()}`;
+      $('footnoteHelper').textContent = `OPEN ${nr(index+1)} — ${chapter.label.toUpperCase()}`;
     });
     button.addEventListener('blur', () => {
       $('chapterNameHover').textContent = '';
@@ -234,26 +232,26 @@
     const paragraphs = chapter.story.map((text,i)=>`<p${i===0?' class="plot-extra-highlight"':''}>${escapeHTML(text)}</p>`).join('');
     return `
       <header class="story-intro">
-        <span class="story-intro-eyebrow">${escapeHTML(chapter.period || 'CHAPITRE '+nr(index+1))} / ${escapeHTML(chapter.label)}</span>
+        <span class="story-intro-eyebrow">${escapeHTML(chapter.period || 'CHAPTER '+nr(index+1))} / ${escapeHTML(chapter.label)}</span>
         <span class="story-number" aria-hidden="true">${nr(index+1)}</span>
         <h1 class="story-title" id="storyTitle">${escapeHTML(chapter.title)}</h1>
       </header>
       <dl class="story-facts">
-        <div><dt>LE POINT DE DÉPART</dt><dd>${escapeHTML(chapter.premise)}</dd></div>
-        <div><dt>LA RÉALITÉ</dt><dd>${escapeHTML(chapter.reality)}</dd></div>
+        <div><dt>THE STARTING POINT</dt><dd>${escapeHTML(chapter.premise)}</dd></div>
+        <div><dt>THE REALITY</dt><dd>${escapeHTML(chapter.reality)}</dd></div>
       </dl>
       <section class="plot" aria-labelledby="plotTitle">
-        <div class="plot-heading"><h2 id="plotTitle">The Plot</h2><span class="plot-kicker">l’histoire derrière l’objet</span></div>
-        <div class="plot-rule" id="plotRule" style="--slider-value:.08"><input type="range" min="0" max="100" value="8" id="plotSlider" aria-label="Développer le récit du chapitre" aria-valuetext="Résumé"/><span class="plot-pebble" aria-hidden="true"></span></div>
-        <div class="plot-settings"><span>LA VERSION COURTE</span><span>L’HISTOIRE EN ENTIER</span></div>
+        <div class="plot-heading"><h2 id="plotTitle">The Plot</h2><span class="plot-kicker">the story behind the object</span></div>
+        <div class="plot-rule" id="plotRule" style="--slider-value:.08"><input type="range" min="0" max="100" value="8" id="plotSlider" aria-label="Adjust story length" aria-valuetext="Summary"/><span class="plot-pebble" aria-hidden="true"></span></div>
+        <div class="plot-settings"><span>THE SHORT VERSION</span><span>THE FULL STORY</span></div>
         <div class="plot-text">
           <p class="plot-teaser">${escapeHTML(chapter.teaser)}</p>
           <div class="plot-more" id="plotMore"><div class="plot-more-inner">${paragraphs}</div></div>
         </div>
-        <figure class="story-illustration"><img src="${escapeHTML(chapter.asset)}" alt="Illustration du chapitre ${escapeHTML(chapter.label)}" loading="lazy"><figcaption>OBJET ${nr(index+1)} / ${escapeHTML(chapter.label)}</figcaption></figure>
+        <figure class="story-illustration"><img src="${escapeHTML(chapter.asset)}" alt="Illustration for ${escapeHTML(chapter.label)}" loading="lazy"><figcaption>OBJECT ${nr(index+1)} / ${escapeHTML(chapter.label)}</figcaption></figure>
       </section>
       <div class="story-divider"></div>
-      <div class="story-end"><span>La suite de l’histoire…</span><button type="button" id="nextStory">CHAPITRE SUIVANT ↗</button></div>
+      <div class="story-end"><span>What comes next…</span><button type="button" id="nextStory">NEXT CHAPTER ↗</button></div>
     `;
   }
   function centerBackgroundOnChapter(index) {
@@ -271,7 +269,7 @@
     collection.style.transition = savedTransition;
     collection.style.transform = savedTransform;
     const scale = desktop.matches ? 1.65 : 1.18;
-    const targetX = bounds.left + bounds.width * (desktop.matches ? .255 : .5);
+    const targetX = bounds.left + (bounds.width - (desktop.matches ? storySheet.offsetWidth : 0)) / 2;
     const targetY = bounds.top + bounds.height * (desktop.matches ? .48 : .27);
     const centerX = row.left + row.width / 2;
     const centerY = row.top + row.height / 2;
@@ -309,7 +307,7 @@
     $('stageCaption').textContent=chapter.label;
     $('sheetOverline').textContent=`${nr(index+1)} — ${chapter.label.toUpperCase()}`;
     stageImage.src=chapter.asset;
-    stageImage.alt='Illustration du chapitre : '+chapter.label;
+    stageImage.alt='Illustration for '+chapter.label;
     storyContent.innerHTML=storyMarkup(chapter,index);
     storyScroller.scrollTop=0;
     $('readingProgress').style.width='0%';
@@ -320,48 +318,45 @@
       rule.style.setProperty('--slider-value', String(value/100));
       rule.style.setProperty('--pebble-rotation', String((value-50)*.09)+'deg');
       more.classList.toggle('is-expanded',value>=46);
-      slider.setAttribute('aria-valuetext',value>=46?'Récit complet':'Résumé');
+      slider.setAttribute('aria-valuetext',value>=46?'Full story':'Summary');
     });
     const settings=storyContent.querySelector('.plot-settings');
     [...settings.children].forEach((item,i)=>{
       item.style.cursor='pointer';
       item.addEventListener('click',()=>{slider.value=i?'100':'8';slider.dispatchEvent(new Event('input'));});
     });
-    announce(`Chapitre ${index+1} sur ${CHAPTERS.length} : ${chapter.label}`);
+    announce(`Chapter ${index+1} of ${CHAPTERS.length} — ${chapter.label}`);
   }
+  async function slideChapterSheet(opening) {
+    const wide = desktop.matches;
+    const outside = wide ? 'translateX(calc(100% + 40px))' : 'translateY(calc(100% + 40px))';
+    const frames = [{transform:outside}, {transform:'none'}];
+    const slide = storySheet.animate(opening ? frames : frames.reverse(), {
+      duration:wide ? 500 : 560,
+      easing:!wide && !opening ? 'cubic-bezier(.32,.72,0,1)' : 'cubic-bezier(.2,.85,.2,1)'
+    });
+    await slide.finished.catch(()=>{});
+  }
+
   async function openChapter(index,{writeHistory=true,animate=true}={}) {
     if (transitioning || chapterDialog.open || starting) return;
     index=(index+CHAPTERS.length)%CHAPTERS.length;
     transitioning=true;
     focusBeforeOpen=document.activeElement;
+    chapterDialog.show();
     paintChapter(index);
     home.classList.add('is-reading');
-    chapterDialog.show();
     if (writeHistory) updateHash(index);
-    if (animate&&!reduce.matches) {
-      const reveal=storySheet.animate([
-        {transform:'translateX(100%)',opacity:0},
-        {transform:'translateX(0)',opacity:1}
-      ],{duration:540,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-      await reveal.finished.catch(()=>{});
-      reveal.cancel();
-    }
+    if (animate&&!reduce.matches) await slideChapterSheet(true);
     transitioning=false;
-    $('sheetClose').focus({preventScroll:true});
+    storySheet.focus({preventScroll:true});
   }
   async function closeChapter({writeHistory=true,animate=true}={}) {
     if (transitioning||!chapterDialog.open) return;
     transitioning=true;
     home.classList.remove('is-reading');
-    if (animate&&!reduce.matches) {
-      const fade=storySheet.animate([
-        {transform:'translateX(0)',opacity:1},
-        {transform:'translateX(100%)',opacity:0}
-      ],{duration:360,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'});
-      await fade.finished.catch(()=>{});
-      chapterDialog.close();
-      fade.cancel();
-    } else chapterDialog.close();
+    if (animate&&!reduce.matches) await slideChapterSheet(false);
+    chapterDialog.close();
     markActiveChapter(-1);
     if (writeHistory && hashIndex()>=0) updateHash(-1,true);
     transitioning=false;
@@ -388,7 +383,7 @@
       ]);
     }
     transitioning=false;
-    $('sheetClose').focus({preventScroll:true});
+    storySheet.focus({preventScroll:true});
   }
 
   function bindCloseCursor(surface, cursor, isDismissArea) {
@@ -417,7 +412,6 @@
     closeChapter();
   });
   $('backHome').addEventListener('click',()=>closeChapter());
-  $('sheetClose').addEventListener('click',()=>closeChapter());
   $('prevChapter').addEventListener('click',event=>{event.stopPropagation();switchChapter(current-1);});
   $('nextChapter').addEventListener('click',event=>{event.stopPropagation();switchChapter(current+1);});
   chapterDialog.addEventListener('cancel',event=>{event.preventDefault();closeChapter();});
